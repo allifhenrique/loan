@@ -55,7 +55,8 @@ curl --location 'http://localhost:8080/simulation/lote' \
 ### 1. Realizar o git clone
 
 1.1 Baixar o projeto..
-``` git clone
+```
+git clone https://github.com/allifhenrique/loan.git
 ```
 
 1.2 Buildar e criar o pacote com o maven..
