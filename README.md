@@ -78,3 +78,10 @@ docker run -p 8080:8080 loan-app
 ```
 http://localhost:8080/swagger-ui/index.html
 ```
+
+### Observação
+
+O serviço de notification está desativado, entretanto segue a evidência do teste realizao com sucesso
+
+<img width="1100" height="510" alt="image" src="https://github.com/user-attachments/assets/faff4437-becc-4461-86b8-e01c08208a95" />
+
