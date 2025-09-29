@@ -1,0 +1,127 @@
+openapi: 3.0.3
+info:
+  description: Documentação da API de simulação e proposta de empréstimos
+  title: API Simulation Credits
+  version: 1.0.0
+servers:
+- url: /
+tags:
+- name: simulation
+- name: simulationBatch
+paths:
+  /simulation:
+    post:
+      operationId: simulation
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SimulationRequest'
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SimulationResponse'
+          description: Simulação realizada
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error
+      summary: Criar uma simulação
+      tags:
+      - simulation
+      x-content-type: application/json
+      x-accepts: application/json
+      x-tags:
+      - tag: simulation
+  /simulation/lote:
+    post:
+      operationId: simulationBatch
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SimulationBatchRequest'
+        required: true
+      responses:
+        "201":
+          description: Simulaçoes recebidas com sucesso
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error
+      summary: Criar simulacoes em lote
+      tags:
+      - simulationBatch
+      x-content-type: application/json
+      x-accepts: application/json
+      x-tags:
+      - tag: simulationBatch
+components:
+  schemas:
+    SimulationRequest:
+      example:
+        valorDesejado: 0.8008281904610115
+        dataNascimento: 2000-01-23
+        prazoMeses: 6
+      properties:
+        valorDesejado:
+          type: number
+        prazoMeses:
+          type: integer
+        dataNascimento:
+          format: date
+          type: string
+      type: object
+    SimulationResponse:
+      example:
+        valorParcela: 6.027456183070403
+        totalJuros: 1.4658129805029452
+        valorTotalPago: 0.8008281904610115
+      properties:
+        valorTotalPago:
+          type: number
+        valorParcela:
+          type: number
+        totalJuros:
+          type: number
+      type: object
+    SimulationBatchRequest:
+      example:
+        simulations:
+        - valorDesejado: 0.8008281904610115
+          dataNascimento: 2000-01-23
+          prazoMeses: 6
+        - valorDesejado: 0.8008281904610115
+          dataNascimento: 2000-01-23
+          prazoMeses: 6
+        - valorDesejado: 0.8008281904610115
+          dataNascimento: 2000-01-23
+          prazoMeses: 6
+        - valorDesejado: 0.8008281904610115
+          dataNascimento: 2000-01-23
+          prazoMeses: 6
+        - valorDesejado: 0.8008281904610115
+          dataNascimento: 2000-01-23
+          prazoMeses: 6
+      properties:
+        simulations:
+          items:
+            $ref: '#/components/schemas/SimulationRequest'
+          maxItems: 5000
+          minItems: 1
+          type: array
+      type: object
+    ErrorResponse:
+      properties:
+        mensage:
+          type: string
+        detail:
+          type: string
+      type: object

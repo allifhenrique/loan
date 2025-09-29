@@ -1,0 +1,92 @@
+openapi: 3.0.3
+info:
+  title: API Simulation Credits
+  description: Documentação da API de simulação e proposta de empréstimos
+  version: 1.0.0
+tags:
+  - name: simulation
+  - name: simulationBatch
+paths:
+  /simulation:
+    post:
+      operationId: simulation
+      tags:
+        - simulation
+      summary: Criar uma simulação
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SimulationRequest'
+      responses:
+        '200':
+          description: Simulação realizada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SimulationResponse'
+        '500':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /simulation/lote:
+    post:
+      operationId: simulationBatch
+      tags:
+        - simulationBatch
+      summary: Criar simulacoes em lote
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SimulationBatchRequest'
+      responses:
+        '201':
+          description: Simulaçoes recebidas com sucesso
+        '500':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  schemas:
+    SimulationRequest:
+      type: object
+      properties:
+        valorDesejado:
+          type: number
+        prazoMeses:
+          type: integer
+        dataNascimento:
+          type: string
+          format: date
+    SimulationResponse:
+      type: object
+      properties:
+        valorTotalPago:
+          type: number
+        valorParcela:
+          type: number
+        totalJuros:
+          type: number
+    SimulationBatchRequest:
+      type: object
+      properties:
+        simulations:
+          type: array
+          items:
+            $ref: '#/components/schemas/SimulationRequest'
+          minItems: 1
+          maxItems: 5000
+    ErrorResponse:
+      type: object
+      properties:
+        mensage:
+          type: string
+        detail:
+          type: string
